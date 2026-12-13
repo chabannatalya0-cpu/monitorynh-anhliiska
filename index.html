@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інструктивна картка вчителя англійської мови — моніторинг 7–11 класів</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1d2433; --muted:#5d6678; --line:#dde2ec;
+    --accent:#1f4fbf; --accent-soft:#e8eefc; --ok:#1d7a4a; --warn:#b5530f; --err:#b42318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+  header{background:linear-gradient(135deg,#1f4fbf,#3a6fe0);color:#fff;padding:28px 16px 64px}
+  header .wrap{max-width:920px;margin:0 auto}
+  header .org{opacity:.85;font-size:14px;margin:0 0 6px}
+  header h1{margin:0 0 6px;font-size:26px;line-height:1.25}
+  header p{margin:0;opacity:.92;max-width:760px}
+  main{max-width:920px;margin:-44px auto 40px;padding:0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+  .card h2{font-size:19px;margin:0 0 4px}
+  .card .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .steps{margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:14px}
+  .steps li{margin:3px 0}
+  .f{margin:0 0 18px}
+  .f > label.q, .f > .q{display:block;font-weight:600;margin-bottom:6px}
+  .f .sub{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-3px;margin-bottom:6px}
+  .req::after{content:" *";color:var(--err)}
+  input[type=text],input[type=number],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:inherit}
+  textarea{min-height:74px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opts.row{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
+  .opt{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+  .opt input{margin-top:4px;accent-color:var(--accent)}
+  .other{margin-top:4px}
+  .grid{width:100%;border-collapse:collapse;font-size:14px}
+  .grid th,.grid td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+  .grid th:first-child,.grid td:first-child{text-align:left}
+  .grid thead th{color:var(--muted);font-weight:600;font-size:13px}
+  .grid td input{accent-color:var(--accent);width:18px;height:18px}
+  .grid tr.miss td:first-child{color:var(--err)}
+  .cls{border:1px solid var(--line);border-radius:12px;padding:16px 16px 4px;margin-bottom:14px;background:#fbfcff}
+  .cls-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cls-head h3{margin:0;font-size:17px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .nums label{font-size:13px;color:var(--muted);display:block;margin-bottom:3px}
+  .blk-title{font-weight:600;margin:6px 0 2px}
+  .blk-hint{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .calc{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+  .pill{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+  .pill.warn{background:#fdf0e6;color:var(--warn)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);padding:10px 18px}
+  .btn{background:var(--accent);color:#fff;font-weight:600}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--accent)}
+  .btn-del{background:#fff;color:var(--err);border-color:#f0c4bf;padding:6px 12px;font-size:14px}
+  .submit{position:sticky;bottom:0;background:rgba(244,246,251,.96);padding:14px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #status{font-size:15px}
+  #status.ok{color:var(--ok);font-weight:600}
+  #status.err{color:var(--err);font-weight:600}
+  .invalid{border-color:var(--err)!important;background:#fff6f5!important}
+  .summary{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+  @media (max-width:640px){
+    header h1{font-size:21px}
+    .row2{grid-template-columns:1fr}
+    .card{padding:18px 14px 6px}
+    .grid{font-size:12px}
+    .grid th,.grid td{padding:6px 3px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="org">КЗ «Василівський ліцей «Сузір'я»» · 2026/2027 н. р.</p>
+    <h1>Інструктивна картка вчителя англійської мови</h1>
+    <p>Моніторинг вивчення стану викладання англійської мови та рівня сформованості іншомовної комунікативної компетентності учнів 7–11 класів</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Як заповнювати</h2>
+    <ol class="steps">
+      <li>Картку заповнює кожен учитель англійської мови, який викладає у 7–11 класах.</li>
+      <li>Дані про класи вносьте окремо по кожному класу (групі) — кнопка «Додати клас». Якість знань і успішність рахуються автоматично.</li>
+      <li>Рівні навчальних досягнень — за підсумками І семестру 2026/2027 н. р. (кількість учнів).</li>
+      <li>Для 7–9 класів орієнтуйтеся на групи результатів НУШ, для 10–11 — на чинну програму та рівні CEFR.</li>
+      <li>Заповнене зберігається у вашому браузері, тож можна закрити сторінку й повернутися. Коли все готово — натисніть «Надіслати картку».</li>
+    </ol>
+  </section>
+
+  <form id="form" novalidate>
+    <div id="sections-a"></div>
+
+    <section class="card" id="classes-card">
+      <h2>Розділи 4–5. Дані по класах (групах)</h2>
+      <p class="hint">Сформованість ІКК за видами мовленнєвої діяльності та результати навчання за І семестр — окремо для кожного класу (групи).</p>
+      <div id="classes"></div>
+      <div class="summary" id="summary"></div>
+      <p style="margin:0 0 16px"><button type="button" class="btn-ghost" id="add-class">+ Додати клас</button></p>
+    </section>
+
+    <div id="sections-b"></div>
+
+    <div class="submit">
+      <button type="submit" class="btn" id="send">Надіслати картку</button>
+      <span id="status"></span>
+    </div>
+  </form>
+</main>
+
+<script>
+/* ===== Адреса веб-застосунку Google Apps Script ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxF5OJ6ZeFyj547CmQ099buMHJnx6TXNMDyuVDtYs3s5uq4kjX1Ftb3JBCLEAw-xHFKag/exec";
+const STORE = "eng-monitoring-7-11-v1";
+
+/* ===== CONFIG-START ===== */
+const SECTIONS_A = [
+  { title: "Розділ 1. Загальні відомості про вчителя", fields: [
+    { k: "ПІБ", label: "Прізвище, ім'я, по батькові", t: "text", req: true },
+    { k: "Освіта", label: "Освіта (заклад, рік закінчення, спеціальність)", t: "text" },
+    { k: "Стаж", label: "Педагогічний стаж / стаж роботи вчителем англійської мови", t: "text" },
+    { k: "Категорія, звання", label: "Кваліфікаційна категорія, педагогічне звання", t: "text" },
+    { k: "Рік атестації", label: "Рік останньої атестації", t: "text" },
+    { k: "Підвищення кваліфікації", label: "Підвищення кваліфікації за останні 12 місяців (тема, суб'єкт, години)", t: "area" },
+    { k: "Рівень вчителя CEFR", label: "Рівень володіння англійською мовою за CEFR", t: "radio", row: true, opts: ["B1","B2","C1","C2","Немає сертифіката"] },
+    { k: "Сертифікат", label: "Сертифікат (назва, рік), якщо є", t: "text" },
+    { k: "Класи викладання", label: "Класи, у яких викладаєте у 2026/2027 н. р.", t: "check", row: true, opts: ["7","8","9","10","11"] },
+    { k: "Навантаження, год", label: "Тижневе навантаження з англійської мови (год)", t: "num", min: 0, max: 40 },
+    { k: "Інші предмети", label: "Інші предмети, які викладаєте (якщо є)", t: "text" },
+    { k: "Формат навчання", label: "Формат навчання ваших класів", t: "check", row: true, opts: ["Очний","Дистанційний","Змішаний"] }
+  ]},
+  { title: "Розділ 2. Нормативно-методичне забезпечення викладання", fields: [
+    { k: "2.1 Програми і підручники", label: "2.1. Навчальна (модельна) програма і підручник для кожного класу", sub: "Клас — програма (автори) — підручник (автор, рік) — годин на тиждень. Кожен клас з нового рядка.", t: "area" },
+    { k: "2.2 КТП", label: "2.2. Календарно-тематичне планування (позначте все, що відповідає дійсності)", t: "check", opts: [
+      "Складено на І і ІІ семестри та погоджено в установленому порядку",
+      "Визначено очікувані результати навчання для кожної теми",
+      "Передбачено види контролю (поточний, тематичний, семестровий) за видами мовленнєвої діяльності",
+      "Внесено корективи з урахуванням освітніх втрат / ротації груп" ] },
+    { k: "2.3 Виконання програми", label: "2.3. Стан виконання навчальної програми за І семестр", t: "radio", opts: ["Виконано в повному обсязі","Виконано з корекцією (ущільнення тем)"] },
+    { k: "2.3 Корекція: де і чому", label: "Якщо з корекцією — у яких класах і чому", t: "text" },
+    { k: "2.4 Забезпеченість підручниками", label: "2.4. Забезпеченість учнів підручниками, % (за класами)", sub: "Наприклад: 7 — 100; 8 — 95; 9 — 100; 10 — 90; 11 — 100", t: "text" },
+    { k: "2.5 Додаткові матеріали", label: "2.5. Додаткові навчальні матеріали (робочі зошити, аудіо-/відеоматеріали, власні розробки)", t: "area" }
+  ]},
+  { title: "Розділ 3. Організація освітнього процесу та методи навчання", fields: [
+    { k: "3.1", label: "3.1. Як часто ви застосовуєте на уроках", sub: "Позначте один варіант у кожному рядку", t: "grid", req: true,
+      cols: ["Щоуроку","Часто","Іноді","Не застосовую"],
+      rows: [
+        "Комунікативні завдання (рольові ігри, діалоги, інтерв'ю)",
+        "Робота в парах і малих групах",
+        "Проєктна діяльність",
+        "Завдання на критичне мислення (дебати, аналіз текстів, проблемні ситуації)",
+        "Інтегровані завдання (кілька видів мовленнєвої діяльності)",
+        "Автентичні матеріали (статті, відео, подкасти носіїв мови)",
+        "Диференційовані завдання для різних рівнів",
+        "Формувальне оцінювання (критерії успіху, само- і взаємооцінювання, зворотний зв'язок)",
+        "Ведення уроку англійською мовою" ] },
+    { k: "3.2 Частка мовлення учнів", label: "3.2. Яку частку уроку становить мовлення учнів англійською (орієнтовно)", t: "radio", row: true, opts: ["Понад 50 %","30–50 %","Менше 30 %"] },
+    { k: "3.3 Дистанційний / змішаний формат", label: "3.3. Організація навчання в дистанційному / змішаному форматі", sub: "Платформа, синхронні й асинхронні частини, як контролюєте виконання", t: "area" },
+    { k: "3.4 Робота з учнями з труднощами", label: "3.4. Робота з учнями, які мають труднощі або освітні втрати (форми, періодичність, результат)", t: "area" },
+    { k: "3.5 Високий рівень / ООП", label: "3.5. Робота з учнями з високим рівнем досягнень і з особливими освітніми потребами", t: "area" },
+    { k: "3.6 Зошити і словники", label: "3.6. Чи дотримуєтеся єдиних вимог до ведення зошитів і словників?", t: "radio", row: true, opts: ["Так, перевіряю систематично","Частково","Ні"] }
+  ]}
+];
+
+const CLASS_FIELDS = {
+  skills: ["Аудіювання","Читання","Говоріння (монолог)","Говоріння (діалог, взаємодія)","Письмо","Мовні засоби (лексика, граматика)"],
+  cefr: ["CEFR: нижче очікуваного","CEFR: на очікуваному","CEFR: вище очікуваного"],
+  levels: ["Високий (10–12)","Достатній (7–9)","Середній (4–6)","Початковий (1–3)","Не атестовано"]
+};
+const CLASS_COLUMNS = ["Дата","ПІБ вчителя","Клас (група)","Кількість учнів"]
+  .concat(CLASS_FIELDS.skills.map(s => "Сер. бал: " + s))
+  .concat(CLASS_FIELDS.cefr)
+  .concat(CLASS_FIELDS.levels)
+  .concat(["Середній бал за семестр","Якість знань, %","Успішність, %"]);
+
+const SECTIONS_B = [
+  { title: "Розділи 4–5. Загальні висновки щодо ІКК і результатів", fields: [
+    { k: "4.3 Труднощі: аудіювання", label: "4.3. Типові труднощі учнів — аудіювання", t: "area" },
+    { k: "4.3 Труднощі: читання", label: "Типові труднощі — читання", t: "area" },
+    { k: "4.3 Труднощі: говоріння", label: "Типові труднощі — говоріння", t: "area" },
+    { k: "4.3 Труднощі: письмо", label: "Типові труднощі — письмо", t: "area" },
+    { k: "4.3 Труднощі: граматика / лексика", label: "Типові труднощі — граматика / лексика", t: "area" },
+    { k: "4.4 Найкраще і найслабше", label: "4.4. Які види мовленнєвої діяльності сформовані у ваших учнів найкраще і найслабше? Чим це пояснюєте?", t: "area" },
+    { k: "4.5 Інструменти діагностики", label: "4.5. Інструменти для діагностики ІКК", t: "check", other: true, opts: [
+      "Власні діагностичні роботи за чотирма видами мовленнєвої діяльності",
+      "Тести у форматі НМТ / ЗНО",
+      "Міжнародні формати (Cambridge A2 Key, B1 Preliminary тощо)",
+      "Онлайн-тестування (Google Forms, Wordwall, Quizizz тощо)" ] },
+    { k: "5.2 Динаміка якості знань", label: "5.2. Порівняно з ІІ семестром 2025/2026 н. р. якість знань у ваших класах", t: "radio", row: true, opts: ["Зросла","Не змінилася","Знизилася"] },
+    { k: "5.2 Причини зниження", label: "Якщо знизилася — причини", t: "text" },
+    { k: "5.3 Початковий рівень / не атестовані", label: "5.3. Учні з початковим рівнем або не атестовані (клас, кількість, причини, що робите)", t: "area" },
+    { k: "5.4 Підготовка до НМТ", label: "5.4. Підготовка до НМТ (лише для 11 класу): скільки учнів планують складати, форми підготовки", t: "area" }
+  ]},
+  { title: "Розділ 6. Цифрові ресурси, позакласна робота, олімпіади", fields: [
+    { k: "6.1 Цифрові ресурси", label: "6.1. Цифрові ресурси, які використовуєте систематично", t: "check", other: true, opts: [
+      "Google Classroom / Google Workspace for Education",
+      "Електронні додатки до підручників (платформи видавництв)",
+      "Wordwall, LearningApps, Quizlet, Kahoot!, Quizizz",
+      "Liveworksheets, Worksheetzone та інші інтерактивні аркуші",
+      "BBC Learning English, British Council LearnEnglish, Cambridge English",
+      "Відео- та аудіоресурси (YouTube-канали, подкасти)",
+      "Інструменти штучного інтелекту для підготовки матеріалів" ] },
+    { k: "6.2 Позакласна робота", label: "6.2. Позакласна робота з предмета (гуртки, клуби розмовної мови, тиждень англійської, проєкти, листування)", t: "area" },
+    { k: "6.3 Олімпіади і конкурси", label: "6.3. Участь учнів в олімпіадах і конкурсах", sub: "Захід — етап — клас — кількість учасників — результат. Кожен захід з нового рядка.", t: "area" },
+    { k: "6.4 Міжнародні проєкти", label: "6.4. Участь у міжнародних програмах і проєктах (eTwinning, обмін, онлайн-уроки з носіями мови)", t: "area" }
+  ]},
+  { title: "Розділ 7. Самоаналіз, труднощі та потреби", fields: [
+    { k: "7.1 Досягнення", label: "7.1. Ваші основні досягнення у викладанні англійської мови в цьому навчальному році", t: "area" },
+    { k: "7.2 Труднощі вчителя", label: "7.2. З якими труднощами стикаєтеся найчастіше", t: "check", other: true, opts: [
+      "Недостатня кількість годин для розвитку мовлення",
+      "Великі групи, неоднорідний рівень учнів",
+      "Низька мотивація учнів",
+      "Освітні втрати через воєнний стан, тривоги, дистанційний формат",
+      "Брак технічного забезпечення (техніка, інтернет, електроживлення)",
+      "Брак сучасних навчальних матеріалів" ] },
+    { k: "7.3 Потреба в методичній підтримці", label: "7.3. Якої методичної підтримки потребуєте", t: "check", other: true, opts: [
+      "Формування комунікативних умінь (говоріння, взаємодія)",
+      "Оцінювання за видами мовленнєвої діяльності, критерії та рубрики",
+      "Підготовка учнів до НМТ / міжнародних іспитів",
+      "Цифрові інструменти та ШІ на уроках англійської",
+      "Диференціація та робота з учнями з ООП",
+      "Взаємовідвідування уроків, наставництво" ] },
+    { k: "7.4 Пропозиції", label: "7.4. Ваші пропозиції щодо покращення викладання англійської мови в ліцеї", t: "area" },
+    { k: "7.5 Тема для обміну досвідом", label: "7.5. Тема, якою можете поділитися з колегами (відкритий урок, майстер-клас, розробка)", t: "area" }
+  ]}
+];
+
+function teacherColumns(){
+  const cols = ["Дата"];
+  [...SECTIONS_A, ...SECTIONS_B].forEach(s => s.fields.forEach(f => {
+    if (f.t === "grid") f.rows.forEach(r => cols.push(f.k + " " + r));
+    else cols.push(f.k);
+  }));
+  return cols.concat(["Кількість класів","Учнів усього","Якість знань загалом, %","Успішність загалом, %"]);
+}
+/* ===== CONFIG-END ===== */
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uid = 0;
+
+function renderField(f){
+  const id = "f" + (++uid);
+  const wrap = document.createElement("div");
+  wrap.className = "f"; wrap.dataset.k = f.k; wrap.dataset.t = f.t;
+  const sub = f.sub ? `<span class="sub">${esc(f.sub)}</span>` : "";
+  const reqc = f.req ? " req" : "";
+  if (f.t === "text" || f.t === "num"){
+    const extra = f.t === "num" ? ` type="number" inputmode="numeric" min="${f.min}" max="${f.max}"` : ` type="text"`;
+    wrap.innerHTML = `<label class="q${reqc}" for="${id}">${esc(f.label)}</label>${sub}<input id="${id}"${extra}>`;
+  } else if (f.t === "area"){
+    wrap.innerHTML = `<label class="q${reqc}" for="${id}">${esc(f.label)}</label>${sub}<textarea id="${id}"></textarea>`;
+  } else if (f.t === "radio" || f.t === "check"){
+    const type = f.t === "radio" ? "radio" : "checkbox";
+    const opts = f.opts.map(o => `<label class="opt"><input type="${type}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("");
+    const other = f.other ? `<input type="text" class="other" placeholder="Інше (вкажіть)">` : "";
+    wrap.innerHTML = `<span class="q${reqc}">${esc(f.label)}</span>${sub}<div class="opts${f.row ? " row" : ""}">${opts}</div>${other}`;
+  } else if (f.t === "grid"){
+    const head = `<tr><th></th>${f.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>`;
+    const body = f.rows.map((r, i) => `<tr data-row="${esc(r)}"><td>${esc(r)}</td>${f.cols.map(c => `<td><input type="radio" name="${id}-${i}" value="${esc(c)}" aria-label="${esc(r)}: ${esc(c)}"></td>`).join("")}</tr>`).join("");
+    wrap.innerHTML = `<span class="q${reqc}">${esc(f.label)}</span>${sub}<div style="overflow-x:auto"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  }
+  return wrap;
+}
+
+function renderSections(list, host){
+  list.forEach(s => {
+    const card = document.createElement("section");
+    card.className = "card";
+    card.innerHTML = `<h2>${esc(s.title)}</h2>`;
+    s.fields.forEach(f => card.appendChild(renderField(f)));
+    host.appendChild(card);
+  });
+}
+
+function numInput(label, key, min, max){
+  return `<div><label>${esc(label)}</label><input type="number" inputmode="decimal" min="${min}" max="${max}" step="any" data-c="${esc(key)}"></div>`;
+}
+
+function addClass(data){
+  const box = document.createElement("div");
+  box.className = "cls";
+  box.innerHTML = `
+    <div class="cls-head"><h3>Клас (група)</h3><button type="button" class="btn-del">Видалити</button></div>
+    <div class="row2" style="margin-bottom:14px">
+      <div><label class="q req" style="font-weight:600;display:block;margin-bottom:6px">Клас (група)</label><input type="text" placeholder="Наприклад: 8-А, група 2" data-c="Клас (група)"></div>
+      <div><label class="q req" style="font-weight:600;display:block;margin-bottom:6px">Кількість учнів</label><input type="number" inputmode="numeric" min="1" max="40" data-c="Кількість учнів"></div>
+    </div>
+    <p class="blk-title">4.1. Середній бал (1–12) за видами мовленнєвої діяльності</p>
+    <p class="blk-hint">За результатами тематичного оцінювання / діагностичної роботи І семестру</p>
+    <div class="nums">${CLASS_FIELDS.skills.map(s => numInput(s, "Сер. бал: " + s, 1, 12)).join("")}</div>
+    <p class="blk-title">4.2. Відповідність рівню CEFR (кількість учнів)</p>
+    <p class="blk-hint">Порівняно з очікуваним рівнем для цього класу за програмою</p>
+    <div class="nums">${CLASS_FIELDS.cefr.map(s => numInput(s.replace("CEFR: ", "").replace(/^./, c => c.toUpperCase()) + " рівня", s, 0, 40)).join("")}</div>
+    <p class="blk-title">5.1. Рівні навчальних досягнень за І семестр (кількість учнів)</p>
+    <div class="nums">${CLASS_FIELDS.levels.map(s => numInput(s, s, 0, 40)).join("")}${numInput("Середній бал за семестр", "Середній бал за семестр", 1, 12)}</div>
+    <div class="calc"></div>`;
+  $("#classes").appendChild(box);
+  if (data) box.querySelectorAll("[data-c]").forEach(i => { if (data[i.dataset.c] != null) i.value = data[i.dataset.c]; });
+  $(".btn-del", box).addEventListener("click", () => {
+    if ($("#classes").children.length === 1) return;
+    if (!confirm("Видалити дані цього класу?")) return;
+    box.remove(); renumber(); recalc(); save();
+  });
+  renumber(); recalc();
+}
+
+function renumber(){
+  const boxes = [...$("#classes").children];
+  boxes.forEach((b, i) => {
+    $("h3", b).textContent = "Клас (група) № " + (i + 1);
+    $(".btn-del", b).style.visibility = boxes.length > 1 ? "visible" : "hidden";
+  });
+}
+
+const n = v => { const x = parseFloat(String(v).replace(",", ".")); return isNaN(x) ? null : x; };
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : "";
+
+function classStats(box){
+  const get = k => n($(`[data-c="${k}"]`, box).value);
+  const total = get("Кількість учнів");
+  const [hi, mid, avg, low, na] = CLASS_FIELDS.levels.map(get);
+  const sum = [hi, mid, avg, low, na].reduce((a, x) => a + (x || 0), 0);
+  const cefrSum = CLASS_FIELDS.cefr.map(get).reduce((a, x) => a + (x || 0), 0);
+  return {
+    total, sum, cefrSum,
+    quality: total ? pct((hi || 0) + (mid || 0), total) : "",
+    success: total ? pct(total - (low || 0) - (na || 0), total) : "",
+    good: (hi || 0) + (mid || 0), bad: (low || 0) + (na || 0)
+  };
+}
+
+function recalc(){
+  let T = 0, G = 0, B = 0, cnt = 0;
+  [...$("#classes").children].forEach(box => {
+    const s = classStats(box);
+    const pills = [];
+    if (s.total){
+      pills.push(`<span class="pill">Якість знань: ${s.quality}%</span>`);
+      pills.push(`<span class="pill">Успішність: ${s.success}%</span>`);
+      if (s.sum && s.sum !== s.total) pills.push(`<span class="pill warn">Сума за рівнями (${s.sum}) ≠ кількості учнів (${s.total})</span>`);
+      if (s.cefrSum && s.cefrSum !== s.total) pills.push(`<span class="pill warn">Сума CEFR (${s.cefrSum}) ≠ кількості учнів (${s.total})</span>`);
+      T += s.total; G += s.good; B += s.bad; cnt++;
+    }
+    $(".calc", box).innerHTML = pills.join("");
+  });
+  $("#summary").innerHTML = T ? `<span class="pill">Усього класів: ${cnt}</span><span class="pill">Учнів: ${T}</span><span class="pill">Якість знань загалом: ${pct(G, T)}%</span><span class="pill">Успішність загалом: ${pct(T - B, T)}%</span>` : "";
+}
+
+/* ---- збір даних ---- */
+function readField(w){
+  const t = w.dataset.t;
+  if (t === "text" || t === "num") return $("input", w).value.trim();
+  if (t === "area") return $("textarea", w).value.trim();
+  if (t === "radio"){ const c = $("input:checked", w); return c ? c.value : ""; }
+  if (t === "check"){
+    const v = [...w.querySelectorAll(".opts input:checked")].map(i => i.value);
+    const o = $(".other", w); if (o && o.value.trim()) v.push("Інше: " + o.value.trim());
+    return v.join("; ");
+  }
+  return "";
+}
+
+function collect(){
+  const date = new Date().toLocaleString("uk-UA");
+  const teacher = { "Дата": date };
+  document.querySelectorAll("#sections-a .f, #sections-b .f").forEach(w => {
+    if (w.dataset.t === "grid"){
+      w.querySelectorAll("tbody tr").forEach(tr => {
+        const c = $("input:checked", tr);
+        teacher[w.dataset.k + " " + tr.dataset.row] = c ? c.value : "";
+      });
+    } else teacher[w.dataset.k] = readField(w);
+  });
+  const pib = teacher["ПІБ"];
+  let T = 0, G = 0, B = 0;
+  const classes = [...$("#classes").children].map(box => {
+    const row = { "Дата": date, "ПІБ вчителя": pib };
+    box.querySelectorAll("[data-c]").forEach(i => {
+      const v = i.value.trim();
+      row[i.dataset.c] = i.type === "number" && v !== "" ? Number(v) : v;
+    });
+    const s = classStats(box);
+    row["Якість знань, %"] = s.quality; row["Успішність, %"] = s.success;
+    T += s.total || 0; G += s.good; B += s.bad;
+    return row;
+  });
+  teacher["Кількість класів"] = classes.length;
+  teacher["Учнів усього"] = T;
+  teacher["Якість знань загалом, %"] = pct(G, T);
+  teacher["Успішність загалом, %"] = pct(T - B, T);
+  return { teacher, classes };
+}
+
+/* ---- перевірка ---- */
+function validate(){
+  document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  document.querySelectorAll("tr.miss").forEach(e => e.classList.remove("miss"));
+  const bad = [];
+  const pib = $('.f[data-k="ПІБ"] input');
+  if (!pib.value.trim()){ pib.classList.add("invalid"); bad.push(pib); }
+  document.querySelectorAll('.f[data-t="grid"] tbody tr').forEach(tr => {
+    if (!$("input:checked", tr)){ tr.classList.add("miss"); bad.push(tr); }
+  });
+  [...$("#classes").children].forEach(box => {
+    ["Клас (група)", "Кількість учнів"].forEach(k => {
+      const i = $(`[data-c="${k}"]`, box);
+      if (!i.value.trim()){ i.classList.add("invalid"); bad.push(i); }
+    });
+  });
+  document.querySelectorAll('input[type=number]').forEach(i => {
+    if (i.value === "") return;
+    const v = Number(i.value), mn = Number(i.min), mx = Number(i.max);
+    if (isNaN(v) || v < mn || v > mx){ i.classList.add("invalid"); bad.push(i); }
+  });
+  return bad;
+}
+
+/* ---- чернетка ---- */
+function save(){
+  try {
+    const st = { fields: {}, classes: [] };
+    document.querySelectorAll("#sections-a .f, #sections-b .f").forEach(w => {
+      const inputs = [...w.querySelectorAll("input, textarea")];
+      st.fields[w.dataset.k] = inputs.map(i => (i.type === "radio" || i.type === "checkbox") ? i.checked : i.value);
+    });
+    [...$("#classes").children].forEach(box => {
+      const o = {}; box.querySelectorAll("[data-c]").forEach(i => o[i.dataset.c] = i.value); st.classes.push(o);
+    });
+    localStorage.setItem(STORE, JSON.stringify(st));
+  } catch (e) {}
+}
+function load(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) {}
+  if (st && st.fields){
+    document.querySelectorAll("#sections-a .f, #sections-b .f").forEach(w => {
+      const vals = st.fields[w.dataset.k]; if (!Array.isArray(vals)) return;
+      [...w.querySelectorAll("input, textarea")].forEach((i, idx) => {
+        if (vals[idx] === undefined) return;
+        if (i.type === "radio" || i.type === "checkbox") i.checked = !!vals[idx]; else i.value = vals[idx];
+      });
+    });
+  }
+  const cls = st && Array.isArray(st.classes) && st.classes.length ? st.classes : [null];
+  cls.forEach(c => addClass(c));
+}
+
+/* ---- старт ---- */
+renderSections(SECTIONS_A, $("#sections-a"));
+renderSections(SECTIONS_B, $("#sections-b"));
+load();
+$("#add-class").addEventListener("click", () => { addClass(); save(); $("#classes").lastElementChild.querySelector("input").focus(); });
+$("#form").addEventListener("input", () => { recalc(); save(); });
+$("#form").addEventListener("change", () => { recalc(); save(); });
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("#status");
+  const bad = validate();
+  if (bad.length){
+    st.className = "err"; st.textContent = "Заповніть позначені поля (ПІБ, усі рядки п. 3.1, клас і кількість учнів).";
+    bad[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (localStorage.getItem(STORE + "-sent") && !confirm("Ви вже надсилали картку з цього пристрою. Надіслати ще раз?")) return;
+  const btn = $("#send"); btn.disabled = true;
+  st.className = ""; st.textContent = "Надсилаю…";
+  try {
+    const payload = collect();
+    if (window.google && google.script && google.script.run){
+      await new Promise((ok, fail) => google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitCard(payload));
+    } else if (SCRIPT_URL.indexOf("http") === 0){
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    } else { throw new Error("no endpoint"); }
+    localStorage.setItem(STORE + "-sent", new Date().toISOString());
+    st.className = "ok"; st.textContent = "Дякуємо! Картку надіслано.";
+  } catch (err) {
+    st.className = "err"; st.textContent = "Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз — заповнене збережено.";
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
